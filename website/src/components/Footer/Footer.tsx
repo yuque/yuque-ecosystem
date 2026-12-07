@@ -14,6 +14,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     title: '产品',
     links: [
       { label: 'MCP Server', href: 'https://github.com/yuque/yuque-mcp-server' },
+      { label: 'Yuque CLI', href: 'https://github.com/yuque/yuque-open-cli' },
       { label: 'Skills', href: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills' },
       { label: 'YMD 语法参考', href: `${import.meta.env.BASE_URL}ymd/`, internal: true },
     ],
@@ -23,7 +24,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'GitHub', href: 'https://github.com/yuque/yuque-ecosystem' },
       { label: 'npm: yuque-mcp', href: 'https://www.npmjs.com/package/yuque-mcp' },
-      { label: '生态愿景博客', href: 'https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final' },
+      { label: 'YMD 格式评测', href: 'https://github.com/yuque/yuque-syntax-harbor' },
       { label: '获取 API Token', href: 'https://www.yuque.com/settings/tokens' },
     ],
   },
