@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL
 // In-page anchors on the landing page; other pages link back to it.
 const sections = [
   { hash: '#architecture', label: '架构' },
-  { hash: '#tools', label: 'MCP Tools' },
+  { hash: '#tools', label: 'MCP 工具' },
   { hash: '#skills', label: 'Skills' },
   { hash: '#quick-start', label: '快速开始' },
 ]

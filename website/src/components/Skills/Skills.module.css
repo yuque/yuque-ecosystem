@@ -95,11 +95,6 @@
   color: white;
 }
 
-.tabHint {
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
 
 /* Grid with fade-in animation */
 .grid {
