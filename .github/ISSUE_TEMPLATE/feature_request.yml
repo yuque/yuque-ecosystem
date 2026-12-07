@@ -10,8 +10,8 @@ body:
       options:
         - MCP Server (yuque-mcp)
         - Website
-        - Claude Code Plugin
-        - OpenClaw Plugin
+        - Skills
+        - YMD Syntax Reference
         - Other
     validations:
       required: true

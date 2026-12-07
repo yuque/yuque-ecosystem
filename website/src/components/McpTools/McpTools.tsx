@@ -50,6 +50,8 @@ const categories: Category[] = [
       { name: 'yuque_get_doc', desc: '获取文档详情和完整内容' },
       { name: 'yuque_create_doc', desc: '创建新文档' },
       { name: 'yuque_update_doc', desc: '更新文档内容或属性' },
+      { name: 'yuque_list_doc_versions', desc: '列出文档的历史发布版本' },
+      { name: 'yuque_get_doc_version', desc: '读取某个版本的正文及与上一版的差异' },
     ],
   },
   {

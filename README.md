@@ -1,96 +1,98 @@
 <div align="center">
 
-<a href="https://yuque.github.io/yuque-ecosystem/"><img src="https://avatars.githubusercontent.com/u/34602419?s=200&v=4" width="88" alt="语雀 logo"></a>
+<a href="https://yuque.github.io/yuque-ecosystem/"><img src="https://avatars.githubusercontent.com/u/34602419?s=200&v=4" width="96" alt="Yuque logo"></a>
 
 <h1>Yuque AI Ecosystem</h1>
 
-语雀 AI 生态官方分发仓库<br>一套知识管理 Skills，任意 AI 客户端开箱即用。
+Connect AI assistants to your [Yuque (语雀)](https://www.yuque.com/) knowledge base<br>MCP tools to read and write · YMD to write native rich text · Skills for everyday workflows.
 
 [![Website][website-image]][website-url] [![Deploy][deploy-image]][deploy-url] [![npm][npm-image]][npm-url]
 
-[🌐 官网](https://yuque.github.io/yuque-ecosystem/) · [🚀 快速开始](#快速开始) · [🤖 Agent 安装](./AGENT-INSTALL.md) · [📖 完整愿景](https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final) · [English](./README.en.md)
+[Website](https://yuque.github.io/yuque-ecosystem/) · [Quick Start](#quick-start) · [Skills](#skills) · [YMD Syntax](https://yuque.github.io/yuque-ecosystem/ymd/) · [中文文档](./README.zh-CN.md)
 
-<a href="https://yuque.github.io/yuque-ecosystem/"><img src=".github/assets/website.png" alt="Yuque AI Ecosystem 官网首页"></a>
+<a href="https://yuque.github.io/yuque-ecosystem/"><img src=".github/assets/website.png" alt="Yuque AI Ecosystem website"></a>
 
 </div>
 
-## Skills（8 个）
+## What's here
 
-- 📥 **daily-capture** — 随手速记灵感，定期整理成结构化知识
-- 🔍 **smart-search** — 用自然语言搜索你的语雀知识库并综合作答
-- 📝 **smart-summary** — 按一句话 / 要点 / 详细三档总结文档或知识库
-- 📚 **reading-digest** — 从文章提炼核心洞见、金句与行动项，生成阅读笔记
-- ✨ **note-refine** — 把粗糙小记打磨成结构清晰的文档，保留你的原声
-- 🔗 **knowledge-connect** — 发现文档间的关联话题与互补笔记，建立交叉链接
-- 🧹 **stale-detector** — 扫描知识库中的过时文档并给出更新建议
-- 🎨 **style-extract** — 提炼你的用词、句式与语气，形成个人文风指南
+| Part | What it does | Where |
+| :--- | :--- | :--- |
+| **MCP Server** | 21 tools that let an AI assistant search, read, and write docs, books, notes, and boards | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) · npm `yuque-mcp` |
+| **YMD** | Yuque's rich-text markup for AI: Markdown first, plus a few tags for callouts, columns, cards, and other Yuque blocks | [Syntax reference](https://yuque.github.io/yuque-ecosystem/ymd/) · [benchmarks](https://github.com/yuque/yuque-syntax-harbor) |
+| **Skills** | 8 workflows that combine the MCP tools for capturing, refining, searching, and maintaining knowledge | [`skills/`](./skills/) |
+| **Website** | Product page and the online YMD reference | [`website/`](./website/) |
 
-> **团队版（yuque-group）已暂时下线**：其 skills 依赖的团队统计类 MCP 工具（`yuque_group_*`）尚未在 `yuque-mcp` 中提供，待底层工具就绪后再重新上架。历史代码见 git 记录。
+## Quick Start
 
-## 快速开始
+**1. Get a token** at [Yuque Developer Settings](https://www.yuque.com/settings/tokens).
 
-### Claude Code
+**2. Connect the MCP server.** One command writes a `yuque` entry into your client's config:
 
 ```bash
-# 1. 配置 MCP
-claude mcp add yuque-mcp -- npx -y yuque-mcp --token=$YUQUE_TOKEN
-
-# 2. 复制 Skills
-REPO_DIR="/path/to/yuque-ecosystem"
-mkdir -p ~/.claude/skills
-cp -r "$REPO_DIR/skills/"* ~/.claude/skills/
+npx yuque-mcp install --token=YOUR_TOKEN --client=cursor
 ```
 
-### 其他客户端（OpenCode / OpenClaw / Cursor / VS Code / Windsurf …）
+Supported clients: `claude-desktop` · `vscode` · `cursor` · `windsurf` · `cline` · `trae` · `qoder` · `opencode`. For Claude Code:
 
-两步通用：① 配好 `yuque-mcp`；② 客户端若支持 skills，把 [`skills/`](./skills/) 拷进它的 skills 目录。
+```bash
+claude mcp add yuque -- npx -y yuque-mcp --token=YOUR_TOKEN
+```
 
-各客户端的具体命令见 [`AGENT-INSTALL.md`](./AGENT-INSTALL.md) —— 把这个文件直接丢给你的 AI agent，它就会装。
+Other clients, team tokens, and private deployments are covered in the [MCP server docs](https://github.com/yuque/yuque-mcp-server#quick-start).
 
-## 定位
+**3. Add the skills (optional).** Skills use the standard `SKILL.md` format. Copy them into your client's skills directory, for example in Claude Code:
 
-**Skills 是资产，客户端接入是分发，官网是门面。** 能力与体验分属两个仓库：[yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) 定义 AI *能做什么*（MCP 工具），本仓库定义用户*怎么用上*（Skills 编排、安装文档与官网）。
+```bash
+git clone https://github.com/yuque/yuque-ecosystem.git
+mkdir -p ~/.claude/skills && cp -r yuque-ecosystem/skills/* ~/.claude/skills/
+```
 
-| 层     | 内容                                            | 位置                                                        |
-| ------ | ----------------------------------------------- | ----------------------------------------------------------- |
-| 能力层 | MCP Server（npm: `yuque-mcp`）                  | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) |
-| 资产层 | 知识管理 Skills（唯一源，标准 SKILL.md 格式）   | [`skills/`](./skills/)                                      |
-| 分发层 | 全客户端安装指南（复制 skills/ 即安装）         | [`AGENT-INSTALL.md`](./AGENT-INSTALL.md)                    |
-| 门面层 | 官网（展示 + 安装引导）                         | [`website/`](./website/)                                    |
+Restart the client, then ask something like *"Search my Yuque for notes on canary releases"*.
 
-SKILL.md 是跨客户端的通用格式——OpenCode、OpenClaw 等客户端直接把 [`skills/`](./skills/) 拷进各自的 skills 目录即可，无需专门的适配层。所有客户端统一走「配 MCP + 复制 skills/」两步。
+## Skills
 
-<details>
-<summary>仓库结构</summary>
+| Skill | Use it to | Say something like |
+| :--- | :--- | :--- |
+| [`daily-capture`](./skills/daily-capture/) | Jot down ideas, then group them into thematic notes | 记一下… · 整理一下我最近的想法 |
+| [`reading-digest`](./skills/reading-digest/) | Turn an article into notes with key points, quotes, and action items | 帮我做阅读笔记 |
+| [`note-refine`](./skills/note-refine/) | Clean up a rough draft into a structured doc, keeping your voice | 帮我整理一下这篇笔记 |
+| [`knowledge-connect`](./skills/knowledge-connect/) | Find related docs and suggest cross-links | 帮我找找文档之间的关联 |
+| [`style-extract`](./skills/style-extract/) | Build a profile of your vocabulary, sentences, and tone | 分析一下我的写作风格 |
+| [`smart-search`](./skills/smart-search/) | Ask your knowledge base in plain language and get answers with sources | 搜一下我的文档 |
+| [`smart-summary`](./skills/smart-summary/) | Summarize a doc or book in one line, key points, or detail | 帮我总结一下这篇文档 |
+| [`stale-detector`](./skills/stale-detector/) | Spot outdated docs and suggest updates or archiving | 帮我检查哪些文档过期了 |
+
+Each skill only assumes the `yuque-mcp` tools are available. Run `npm run check-skills` to validate frontmatter and tool references.
+
+## YMD
+
+YMD is the format the MCP server reads and writes by default. Anything Markdown can express stays Markdown; Yuque-only structures use a small, controlled set of tags:
+
+```markdown
+<callout kind="warning">
+Freeze the code before the launch event.
+</callout>
+```
+
+The [syntax reference](https://yuque.github.io/yuque-ecosystem/ymd/) lists every tag, attribute, and nesting rule. [yuque-syntax-harbor](https://github.com/yuque/yuque-syntax-harbor) compares YMD with Lake, JSON, and Directive Markdown on 51 real tasks.
+
+## Development
+
+```bash
+npm install                  # installs the website workspace
+npm run dev -w website       # http://localhost:5173/yuque-ecosystem/
+npm run check-skills         # validate skills/
+```
 
 ```
 yuque-ecosystem/
-├── skills/                   # ★ 资产：8 个知识管理 Skills（唯一源）
-├── AGENT-INSTALL.md          # 全客户端安装指南（agent 可直接执行）
-├── website/                  # 官网（GitHub Pages）
-├── scripts/                  # 校验脚本（skills frontmatter 与 MCP 工具引用）
-└── .github/                  # CI、预览与部署工作流
+├── skills/     # 8 SKILL.md workflows
+├── website/    # product page + /ymd syntax reference (GitHub Pages)
+└── scripts/    # skill validation
 ```
 
-</details>
-
-## 开发
-
-```bash
-# 官网开发
-cd website && npm install && npm run dev
-
-# 校验 skills
-node scripts/validate-skills.mjs
-```
-
-## 链接
-
-- [npm: yuque-mcp](https://www.npmjs.com/package/yuque-mcp)
-- [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) — 能力层：MCP Server 源码
-- [语雀 + AI：从文档工具到你的第二大脑](https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final)
-
-## 许可证
+## License
 
 MIT © [Yuque](https://www.yuque.com)
 

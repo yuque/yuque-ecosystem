@@ -15,13 +15,12 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'MCP Server', href: 'https://github.com/yuque/yuque-mcp-server' },
       { label: 'Skills', href: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills' },
-      { label: '全客户端安装指南', href: 'https://github.com/yuque/yuque-ecosystem/blob/main/AGENT-INSTALL.md' },
+      { label: 'YMD 语法参考', href: `${import.meta.env.BASE_URL}ymd/`, internal: true },
     ],
   },
   {
     title: '资源',
     links: [
-      { label: 'YMD 语法参考', href: `${import.meta.env.BASE_URL}ymd/`, internal: true },
       { label: 'GitHub', href: 'https://github.com/yuque/yuque-ecosystem' },
       { label: 'npm: yuque-mcp', href: 'https://www.npmjs.com/package/yuque-mcp' },
       { label: '生态愿景 Blog', href: 'https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final' },

@@ -17,9 +17,8 @@
 ## Affected Area
 
 - [ ] Website
-- [ ] Claude Code Plugin
-- [ ] OpenClaw Plugin
-- [ ] Shared
+- [ ] Skills
+- [ ] YMD Syntax Reference
 
 ## Checklist
 

@@ -9,9 +9,8 @@ body:
       description: Which part of the ecosystem is affected?
       options:
         - Website
-        - Claude Code Plugin
-        - OpenClaw Plugin
-        - Shared
+        - Skills
+        - YMD Syntax Reference
         - Other
     validations:
       required: true
