@@ -79,7 +79,7 @@ These mark content YMD can't represent. Keep them exactly as read; never create,
 
 ## Creating a New Doc with YMD
 
-`yuque_update_doc` is verified to parse YMD. For a body with YMD tags, create the doc with the title first, then write the body:
+`yuque_create_doc` writes the body through the legacy document API, which does not parse YMD: tags are dropped (a callout becomes a plain paragraph, a label card disappears). `yuque_update_doc` writes a markdown body through the YMD API and keeps the tags. So for a body with YMD tags, create the doc with the title only, then write the body:
 
 ```
 Tool: yuque_create_doc
