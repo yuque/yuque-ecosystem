@@ -36,6 +36,13 @@ const skills = [
     category: '🔄 维护',
     link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/kb-health',
   },
+  {
+    icon: '✍️',
+    title: 'YMD 语法',
+    desc: '写语雀文档时用上提示块、分栏、复杂表格、标签和卡片，改已有文档时不破坏原有标签。',
+    category: '✍️ 写作',
+    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/ymd-syntax',
+  },
 ]
 
 function Skills() {
