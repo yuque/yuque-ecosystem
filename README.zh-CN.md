@@ -19,7 +19,7 @@
 | 部分 | 作用 | 位置 |
 | :--- | :--- | :--- |
 | **MCP Server** | 21 个工具，让 AI 搜索、读取、创建和更新文档、知识库、小记与画板 | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) · npm `yuque-mcp` |
-| **Skills** | 5 个工作流，把 MCP 工具编排成记录、沉淀、检索、回顾、维护知识的场景 | [`skills/`](./skills/) |
+| **Skills** | 6 个 Skill，含 5 个工作流，把 MCP 工具编排成记录、沉淀、检索、回顾、维护知识的场景 | [`skills/`](./skills/) |
 | **YMD** | 语雀为 AI 设计的富文本标记：Markdown 打底，用少量标签表达提示块、分栏、卡片等语雀组件 | [语法参考](https://yuque.github.io/yuque-ecosystem/ymd/) · [评测](https://github.com/yuque/yuque-syntax-harbor) |
 | **官网** | 产品介绍页与在线 YMD 语法参考 | [`website/`](./website/) |
 
@@ -59,6 +59,7 @@ mkdir -p ~/.claude/skills && cp -r yuque-ecosystem/skills/* ~/.claude/skills/
 | [`smart-search`](./skills/smart-search/) | 用自然语言问自己的知识库，或总结文档、知识库，每个结论都附来源 | 搜一下我的文档 · 帮我总结一下这篇文档 |
 | [`changes-digest`](./skills/changes-digest/) | 基于版本历史和差异，总结一段时间内知识库改了什么 | 这周知识库改了什么 |
 | [`kb-health`](./skills/kb-health/) | 检查过期文档、未进目录的文档和缺失的关联链接，按你的确认修复 | 知识库体检 · 整理一下目录 |
+| [`ymd-syntax`](./skills/ymd-syntax/) | 用 YMD 写和改文档：提示块、分栏、复杂表格、标签、卡片，改文档时不破坏已有标签 | 加个提示块 · 分两栏排版 |
 
 每个 Skill 只依赖 `yuque-mcp` 提供的工具。用 `npm run check-skills` 校验 frontmatter 和工具引用。
 
@@ -84,7 +85,7 @@ npm run check-skills         # 校验 skills/
 
 ```
 yuque-ecosystem/
-├── skills/     # 5 个 SKILL.md 工作流
+├── skills/     # 6 个 SKILL.md
 ├── website/    # 官网 + /ymd 语法参考（GitHub Pages）
 └── scripts/    # Skills 校验脚本
 ```
