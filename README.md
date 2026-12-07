@@ -4,7 +4,7 @@
 
 <h1>Yuque AI Ecosystem</h1>
 
-Connect AI assistants to your [Yuque (语雀)](https://www.yuque.com/) knowledge base<br>MCP tools to read and write · YMD to write native rich text · Skills for everyday workflows.
+Connect AI assistants to your [Yuque (语雀)](https://www.yuque.com/) knowledge base<br>MCP tools to read and write · Skills for everyday workflows · YMD to write native rich text.
 
 [![Website][website-image]][website-url] [![Deploy][deploy-image]][deploy-url] [![npm][npm-image]][npm-url]
 
@@ -19,8 +19,8 @@ Connect AI assistants to your [Yuque (语雀)](https://www.yuque.com/) knowledge
 | Part | What it does | Where |
 | :--- | :--- | :--- |
 | **MCP Server** | 21 tools that let an AI assistant search, read, and write docs, books, notes, and boards | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) · npm `yuque-mcp` |
-| **YMD** | Yuque's rich-text markup for AI: Markdown first, plus a few tags for callouts, columns, cards, and other Yuque blocks | [Syntax reference](https://yuque.github.io/yuque-ecosystem/ymd/) · [benchmarks](https://github.com/yuque/yuque-syntax-harbor) |
 | **Skills** | 8 workflows that combine the MCP tools for capturing, refining, searching, and maintaining knowledge | [`skills/`](./skills/) |
+| **YMD** | Yuque's rich-text markup for AI: Markdown first, plus a few tags for callouts, columns, cards, and other Yuque blocks | [Syntax reference](https://yuque.github.io/yuque-ecosystem/ymd/) · [benchmarks](https://github.com/yuque/yuque-syntax-harbor) |
 | **Website** | Product page and the online YMD reference | [`website/`](./website/) |
 
 ## Quick Start

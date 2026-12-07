@@ -102,17 +102,6 @@
   font-weight: 500;
 }
 
-.comingSoon {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 100px;
-  background: rgba(0, 185, 107, 0.1);
-  color: var(--color-primary);
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 8px;
-}
-
 @media (max-width: 768px) {
   .grid {
     grid-template-columns: 1fr;

@@ -4,11 +4,13 @@ import yuqueLogo from '../../assets/yuque-logo.svg'
 
 const base = import.meta.env.BASE_URL
 
-// In-page anchors on the landing page; other pages link back to it.
-const sections = [
-  { hash: '#architecture', label: '架构' },
-  { hash: '#tools', label: 'MCP Tools' },
+type NavItem = { hash: string; label: string } | { page: 'ymd'; label: string }
+
+// Landing-page anchors (other pages link back to them) plus standalone pages.
+const items: NavItem[] = [
+  { hash: '#tools', label: 'MCP 工具' },
   { hash: '#skills', label: 'Skills' },
+  { page: 'ymd', label: 'YMD 语法' },
   { hash: '#quick-start', label: '快速开始' },
 ]
 
@@ -17,14 +19,11 @@ interface NavProps {
 }
 
 function Nav({ page = 'home' }: NavProps) {
-  const links = [
-    ...sections.map((s) => ({
-      href: page === 'home' ? s.hash : `${base}${s.hash}`,
-      label: s.label,
-      active: false,
-    })),
-    { href: `${base}ymd/`, label: 'YMD 语法', active: page === 'ymd' },
-  ]
+  const links = items.map((item) =>
+    'hash' in item
+      ? { href: page === 'home' ? item.hash : `${base}${item.hash}`, label: item.label, active: false }
+      : { href: `${base}${item.page}/`, label: item.label, active: page === item.page },
+  )
 
   const [scrolled, setScrolled] = useState(false)
 

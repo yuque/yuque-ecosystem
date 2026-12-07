@@ -56,50 +56,6 @@
 }
 
 /* Tab switcher */
-.tabWrapper {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.tabContainer {
-  display: inline-flex;
-  border-radius: 12px;
-  background: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
-  padding: 4px;
-}
-
-.tabBtn {
-  padding: 10px 24px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: none;
-  background: transparent;
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-}
-
-.tabBtn:hover {
-  color: var(--color-text);
-}
-
-.tabBtnActive {
-  background: var(--color-primary);
-  color: white;
-}
-
-.tabBtnActive:hover {
-  color: white;
-}
-
-.tabHint {
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
 
 /* Grid with fade-in animation */
 .grid {
@@ -198,9 +154,5 @@
   }
   .section {
     padding: 60px 20px;
-  }
-  .tabBtn {
-    padding: 8px 16px;
-    font-size: 14px;
   }
 }

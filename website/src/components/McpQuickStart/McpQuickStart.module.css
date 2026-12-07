@@ -202,10 +202,6 @@
   text-decoration: underline;
 }
 
-.codeComment {
-  color: var(--color-text-muted);
-}
-
 .codeHighlight {
   color: var(--color-primary);
 }
