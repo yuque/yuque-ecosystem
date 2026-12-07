@@ -5,8 +5,6 @@ import McpTools from './components/McpTools/McpTools'
 import DesignPhilosophy from './components/DesignPhilosophy/DesignPhilosophy'
 import Skills from './components/Skills/Skills'
 import McpQuickStart from './components/McpQuickStart/McpQuickStart'
-import PluginInstall from './components/PluginInstall/PluginInstall'
-import Upgrade from './components/Upgrade/Upgrade'
 import Footer from './components/Footer/Footer'
 
 function App() {
@@ -19,8 +17,6 @@ function App() {
       <DesignPhilosophy />
       <Skills />
       <McpQuickStart />
-      <PluginInstall />
-      <Upgrade />
       <Footer />
     </>
   )

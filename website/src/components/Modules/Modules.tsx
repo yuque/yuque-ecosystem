@@ -8,16 +8,17 @@ const modules = [
     meta: 'npm: yuque-mcp',
   },
   {
+    icon: '📐',
+    title: 'YMD 语法',
+    desc: '格式层。语雀为 AI 设计的富文本标记：Markdown 打底，用少量标签表达提示块、分栏、卡片等语雀组件，读写都无损。',
+    meta: '在线语法参考',
+    href: `${import.meta.env.BASE_URL}ymd/`,
+  },
+  {
     icon: '⚡',
     title: 'Skills',
     desc: '资产层。将多个工具编排成完整工作流，覆盖搜索、写作、归档等高频场景。标准 SKILL.md 格式，跨客户端通用。',
-    meta: '8 个精选工作流 · 仓库唯一源',
-  },
-  {
-    icon: '🧩',
-    title: '两步安装',
-    desc: '所有客户端统一：配置 MCP + 复制 skills/，无插件依赖。',
-    meta: 'AGENT-INSTALL.md 全客户端指南',
+    meta: '8 个场景化工作流 · 标准 SKILL.md',
   },
 ]
 
@@ -25,9 +26,9 @@ function Modules() {
   return (
     <section className={styles.section} id="architecture">
       <p className={styles.sectionLabel}>Architecture</p>
-      <h2 className={styles.sectionTitle}>三层架构，渐进增强</h2>
+      <h2 className={styles.sectionTitle}>工具、格式、工作流</h2>
       <p className={styles.sectionDesc}>
-        从底层协议到上层应用，每一层都可以独立使用，也可以组合出更强大的能力。
+        MCP Server 让 AI 能读写语雀，YMD 让它写出语雀原生的富文本，Skills 把这些能力编排成日常场景。
       </p>
       <div className={styles.grid}>
         {modules.map((m) => (
@@ -35,7 +36,14 @@ function Modules() {
             <span className={styles.cardIcon}>{m.icon}</span>
             <h3 className={styles.cardTitle}>{m.title}</h3>
             <p className={styles.cardDesc}>{m.desc}</p>
-            {m.meta && <span className={styles.cardMeta}>{m.meta}</span>}
+            {m.meta &&
+              (m.href ? (
+                <a href={m.href} className={styles.cardMeta}>
+                  {m.meta} →
+                </a>
+              ) : (
+                <span className={styles.cardMeta}>{m.meta}</span>
+              ))}
           </div>
         ))}
       </div>
