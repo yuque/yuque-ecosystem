@@ -48,7 +48,7 @@ Collect the source:
 | Yuque document link | `yuque_get_doc` with `repo_id` (namespace) and `doc_id` (slug) from the URL `https://www.yuque.com/{namespace}/{slug}` |
 | External URL | Use the client's web fetch tool if one is available; otherwise ask the user to paste the content |
 
-Then pick the document type. Read the matching section of [reference/templates.md](reference/templates.md) — only the one you need:
+Then pick the document type. Read the matching section of [references/templates.md](references/templates.md) — only the one you need:
 
 | Type | Use when the material is mainly… |
 |---|---|

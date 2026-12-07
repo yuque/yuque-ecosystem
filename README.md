@@ -19,7 +19,7 @@ Connect AI assistants to your [Yuque (语雀)](https://www.yuque.com/) knowledge
 | Part | What it does | Where |
 | :--- | :--- | :--- |
 | **MCP Server** | 21 tools that let an AI assistant search, read, and write docs, books, notes, and boards | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) · npm `yuque-mcp` |
-| **Skills** | 5 workflows that combine the MCP tools for capturing, searching, reviewing, and maintaining knowledge | [`skills/`](./skills/) |
+| **Skills** | 6 skills — workflows that combine the MCP tools for capturing, searching, reviewing, and maintaining knowledge | [`skills/`](./skills/) |
 | **YMD** | Yuque's rich-text markup for AI: Markdown first, plus a few tags for callouts, columns, cards, and other Yuque blocks | [Syntax reference](https://yuque.github.io/yuque-ecosystem/ymd/) · [benchmarks](https://github.com/yuque/yuque-syntax-harbor) |
 | **Website** | Product page and the online YMD reference | [`website/`](./website/) |
 
@@ -59,6 +59,7 @@ Restart the client, then ask something like *"Search my Yuque for notes on canar
 | [`smart-search`](./skills/smart-search/) | Ask your knowledge base in plain language, or summarize a doc or book, with every claim linked to its source | 搜一下我的文档 · 帮我总结一下这篇文档 |
 | [`changes-digest`](./skills/changes-digest/) | Summarize what changed over a period, based on version history and diffs | 这周知识库改了什么 |
 | [`kb-health`](./skills/kb-health/) | Check a knowledge base for stale docs, TOC gaps, and missing cross-links, then fix what you approve | 知识库体检 · 整理一下目录 |
+| [`ymd-syntax`](./skills/ymd-syntax/) | Write and edit docs in YMD — callouts, columns, rich tables, labels, cards — without breaking existing tags | 加个提示块 · 分两栏排版 |
 
 Each skill only assumes the `yuque-mcp` tools are available. Run `npm run check-skills` to validate frontmatter and tool references.
 
@@ -84,7 +85,7 @@ npm run check-skills         # validate skills/
 
 ```
 yuque-ecosystem/
-├── skills/     # 5 SKILL.md workflows
+├── skills/     # 6 SKILL.md skills
 ├── website/    # product page + /ymd syntax reference (GitHub Pages)
 └── scripts/    # skill validation
 ```
