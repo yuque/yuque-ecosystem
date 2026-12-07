@@ -1,5 +1,7 @@
 # Skills Review（2026-12）
 
+> **状态**：第二部分 2.5 的目标结构已落地。`skills/` 现在只有 5 个：smart-search、knowledge-capture、notes-inbox、kb-health、changes-digest；原来的 8 个已删除或合并。第一部分记录的是旧 skill 的问题，留作背景。
+
 对照 `yuque-mcp@1.2.0` 的工具定义和 Notion 官方 skills，检查 `skills/` 下 8 个 skill。
 
 - 第一部分：现有 skill 的问题清单（按优先级）

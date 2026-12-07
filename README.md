@@ -19,7 +19,7 @@ Connect AI assistants to your [Yuque (语雀)](https://www.yuque.com/) knowledge
 | Part | What it does | Where |
 | :--- | :--- | :--- |
 | **MCP Server** | 21 tools that let an AI assistant search, read, and write docs, books, notes, and boards | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) · npm `yuque-mcp` |
-| **Skills** | 8 workflows that combine the MCP tools for capturing, refining, searching, and maintaining knowledge | [`skills/`](./skills/) |
+| **Skills** | 5 workflows that combine the MCP tools for capturing, searching, reviewing, and maintaining knowledge | [`skills/`](./skills/) |
 | **YMD** | Yuque's rich-text markup for AI: Markdown first, plus a few tags for callouts, columns, cards, and other Yuque blocks | [Syntax reference](https://yuque.github.io/yuque-ecosystem/ymd/) · [benchmarks](https://github.com/yuque/yuque-syntax-harbor) |
 | **Website** | Product page and the online YMD reference | [`website/`](./website/) |
 
@@ -54,14 +54,11 @@ Restart the client, then ask something like *"Search my Yuque for notes on canar
 
 | Skill | Use it to | Say something like |
 | :--- | :--- | :--- |
-| [`daily-capture`](./skills/daily-capture/) | Jot down ideas, then group them into thematic notes | 记一下… · 整理一下我最近的想法 |
-| [`reading-digest`](./skills/reading-digest/) | Turn an article into notes with key points, quotes, and action items | 帮我做阅读笔记 |
-| [`note-refine`](./skills/note-refine/) | Clean up a rough draft into a structured doc, keeping your voice | 帮我整理一下这篇笔记 |
-| [`knowledge-connect`](./skills/knowledge-connect/) | Find related docs and suggest cross-links | 帮我找找文档之间的关联 |
-| [`style-extract`](./skills/style-extract/) | Build a profile of your vocabulary, sentences, and tone | 分析一下我的写作风格 |
-| [`smart-search`](./skills/smart-search/) | Ask your knowledge base in plain language and get answers with sources | 搜一下我的文档 |
-| [`smart-summary`](./skills/smart-summary/) | Summarize a doc or book in one line, key points, or detail | 帮我总结一下这篇文档 |
-| [`stale-detector`](./skills/stale-detector/) | Spot outdated docs and suggest updates or archiving | 帮我检查哪些文档过期了 |
+| [`notes-inbox`](./skills/notes-inbox/) | Jot ideas into Yuque notes (小记), then merge related ones into docs and archive them | 记一下… · 整理一下我的小记 |
+| [`knowledge-capture`](./skills/knowledge-capture/) | Save conversations, meetings, or articles as structured docs (decision records, meeting notes, reading notes…) and file them in the right TOC spot | 把这个记到语雀 · 帮我做阅读笔记 |
+| [`smart-search`](./skills/smart-search/) | Ask your knowledge base in plain language, or summarize a doc or book, with every claim linked to its source | 搜一下我的文档 · 帮我总结一下这篇文档 |
+| [`changes-digest`](./skills/changes-digest/) | Summarize what changed over a period, based on version history and diffs | 这周知识库改了什么 |
+| [`kb-health`](./skills/kb-health/) | Check a knowledge base for stale docs, TOC gaps, and missing cross-links, then fix what you approve | 知识库体检 · 整理一下目录 |
 
 Each skill only assumes the `yuque-mcp` tools are available. Run `npm run check-skills` to validate frontmatter and tool references.
 
@@ -87,7 +84,7 @@ npm run check-skills         # validate skills/
 
 ```
 yuque-ecosystem/
-├── skills/     # 8 SKILL.md workflows
+├── skills/     # 5 SKILL.md workflows
 ├── website/    # product page + /ymd syntax reference (GitHub Pages)
 └── scripts/    # skill validation
 ```
