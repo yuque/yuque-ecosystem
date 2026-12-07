@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react'
 import styles from './Footer.module.css'
 import yuqueLogo from '../../assets/yuque-logo.svg'
 
-const linkGroups = [
+interface FooterLink {
+  label: string
+  href: string
+  /** Same-site page: opens in the current tab */
+  internal?: boolean
+}
+
+const linkGroups: { title: string; links: FooterLink[] }[] = [
   {
     title: '产品',
     links: [
@@ -14,6 +21,7 @@ const linkGroups = [
   {
     title: '资源',
     links: [
+      { label: 'YMD 语法参考', href: `${import.meta.env.BASE_URL}ymd/`, internal: true },
       { label: 'GitHub', href: 'https://github.com/yuque/yuque-ecosystem' },
       { label: 'npm: yuque-mcp', href: 'https://www.npmjs.com/package/yuque-mcp' },
       { label: '生态愿景 Blog', href: 'https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final' },
@@ -89,8 +97,8 @@ function Footer() {
                   <a
                     key={l.label}
                     href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={l.internal ? undefined : '_blank'}
+                    rel={l.internal ? undefined : 'noopener noreferrer'}
                     className={styles.link}
                   >
                     {l.label}

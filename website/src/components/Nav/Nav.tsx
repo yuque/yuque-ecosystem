@@ -2,14 +2,30 @@ import { useEffect, useState } from 'react'
 import styles from './Nav.module.css'
 import yuqueLogo from '../../assets/yuque-logo.svg'
 
-const links = [
-  { href: '#architecture', label: '架构' },
-  { href: '#tools', label: 'MCP Tools' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#quick-start', label: '快速开始' },
+const base = import.meta.env.BASE_URL
+
+// In-page anchors on the landing page; other pages link back to it.
+const sections = [
+  { hash: '#architecture', label: '架构' },
+  { hash: '#tools', label: 'MCP Tools' },
+  { hash: '#skills', label: 'Skills' },
+  { hash: '#quick-start', label: '快速开始' },
 ]
 
-function Nav() {
+interface NavProps {
+  page?: 'home' | 'ymd'
+}
+
+function Nav({ page = 'home' }: NavProps) {
+  const links = [
+    ...sections.map((s) => ({
+      href: page === 'home' ? s.hash : `${base}${s.hash}`,
+      label: s.label,
+      active: false,
+    })),
+    { href: `${base}ymd/`, label: 'YMD 语法', active: page === 'ymd' },
+  ]
+
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -22,7 +38,7 @@ function Nav() {
   return (
     <header className={`${styles.nav} ${scrolled ? styles.navScrolled : ''}`}>
       <div className={styles.inner}>
-        <a href="#top" className={styles.brand}>
+        <a href={page === 'home' ? '#top' : base} className={styles.brand}>
           <span className={styles.logoMark} aria-hidden="true">
             <img src={yuqueLogo} alt="" />
           </span>
@@ -31,7 +47,12 @@ function Nav() {
 
         <nav className={styles.links} aria-label="页面导航">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className={styles.link}>
+            <a
+              key={l.href}
+              href={l.href}
+              className={`${styles.link} ${l.active ? styles.linkActive : ''}`}
+              aria-current={l.active ? 'page' : undefined}
+            >
               {l.label}
             </a>
           ))}
