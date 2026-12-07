@@ -91,7 +91,7 @@ function McpQuickStart() {
             <>
               <p className={styles.optionDesc}>
                 自动找到 {active.label} 的配置文件并写入 <code className={styles.codeHighlight}>yuque</code>{' '}
-                条目，不影响已有的其他 Server。
+                条目，不影响已有的其他 MCP server。
               </p>
               <CodeBlock>
                 npx yuque-mcp install --client={active.id} --token=

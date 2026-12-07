@@ -87,11 +87,9 @@ function Skills() {
         </a>
       </div>
       <p className={styles.sectionDesc}>
-        每个 Skill 都是一个精心编排的工作流，将多个 Tools 组合成开箱即用的解决方案。
+        每个 Skill 都是一个精心编排的工作流，将多个工具组合成开箱即用的解决方案。
         <br />
         覆盖知识管理全生命周期：输入 → 加工 → 输出 → 维护。
-        <br />
-        <span className={styles.tabHint}>团队版 Skills 暂缓上架，等待 yuque-mcp 团队统计工具就绪</span>
       </p>
 
       <div className={styles.grid}>

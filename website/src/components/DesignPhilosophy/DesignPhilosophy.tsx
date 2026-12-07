@@ -41,7 +41,7 @@ function DesignPhilosophy() {
       <p className={styles.sectionLabel}>Design Philosophy</p>
       <h2 className={styles.sectionTitle}>语雀 = 你的第二大脑</h2>
       <p className={styles.sectionDesc}>
-        知识不该只是存着。从输入到输出，AI Skills 覆盖知识管理的完整生命周期，
+        知识不该只是存着。从输入到输出，Skills 覆盖知识管理的完整生命周期，
         让语雀从「文档仓库」进化为「会思考的第二大脑」。
       </p>
 

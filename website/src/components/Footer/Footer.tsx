@@ -23,7 +23,7 @@ const linkGroups: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'GitHub', href: 'https://github.com/yuque/yuque-ecosystem' },
       { label: 'npm: yuque-mcp', href: 'https://www.npmjs.com/package/yuque-mcp' },
-      { label: '生态愿景 Blog', href: 'https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final' },
+      { label: '生态愿景博客', href: 'https://www.yuque.com/yuque/ai/yuque-ai-ecosystem-final' },
       { label: '获取 API Token', href: 'https://www.yuque.com/settings/tokens' },
     ],
   },
