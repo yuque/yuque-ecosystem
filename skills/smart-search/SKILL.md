@@ -66,15 +66,18 @@ For each selected document, fetch the full content:
 ```
 Tool: yuque_get_doc
 Parameters:
-  repo_id: "<namespace>"    # e.g., "username/my-notes" (from search result's book.namespace)
-  doc_id: "<slug>"          # e.g., "api" (from search result's target.slug)
+  repo_id: "<book.namespace>"  # e.g., "username/my-notes"
+  doc_id: <id>                 # numeric document ID, e.g., 123456
 ```
 
-Note: The search result contains nested data. Extract these key fields:
-- `target.slug` → use as `doc_id`
-- `target.book.namespace` → use as `repo_id`
-- `target.title` → document title
-- `target.updated_at` → last update time
+Each search result item has the shape `{id, type, title, summary, url, book: {id, name, namespace}, updated_at}`. Map the fields like this:
+- `id` → use as `doc_id` (a numeric ID also saves one lookup call)
+- `book.namespace` → use as `repo_id`
+- `title` → document title
+- `url` → link for the reference list
+- `book.name` → knowledge base name
+- `updated_at` → last update time
+- `summary` → matched snippet, useful for ranking before fetching the full doc
 
 Read up to 3 documents. If the first document fully answers the question, you may skip the rest.
 

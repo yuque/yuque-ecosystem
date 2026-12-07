@@ -27,6 +27,7 @@ All tools are from the `yuque-mcp` server:
 - `yuque_list_docs` — List all documents in a knowledge base with metadata
 - `yuque_get_doc` — Read document content for staleness analysis
 - `yuque_get_toc` — Get knowledge base structure
+- `yuque_update_toc` — Group archived documents under an 「归档」 node (only after user confirmation)
 
 ## Workflow
 
@@ -40,9 +41,9 @@ List all repos first:
 
 ```
 Tool: yuque_list_books
-Parameters:
-  user_id: "<user_id>"
 ```
+
+With no parameters it lists the current user's knowledge bases.
 
 Present the list and let the user choose, or scan them one by one if the user confirms.
 
@@ -59,13 +60,12 @@ Parameters:
   repo_id: "<namespace>"
 ```
 
-Extract key metadata for each document:
+Each item contains `id, slug, title, type, format, public, word_count, updated_at`. Use these fields:
+- `id` / `slug` — Document identifier (`id` can be passed as `doc_id` directly)
 - `title` — Document title
-- `slug` — Document identifier
-- `updated_at` — Last update timestamp
-- `created_at` — Creation timestamp
-- `word_count` — Document length
-- `status` — Publication status
+- `updated_at` — Last update timestamp, the basis for freshness
+- `word_count` — Document length (very short docs are often placeholders or drafts)
+- `public` — Whether the document is public
 
 If the knowledge base is empty (no documents), inform the user: "这个知识库目前没有文档。"
 
@@ -162,7 +162,7 @@ If `yuque_get_doc` fails (404/403), note the document as inaccessible and skip.
 ### 💡 维护建议
 
 1. [具体建议 1：e.g., 建议每季度审查一次「技术文档」分类下的文档]
-2. [具体建议 2：e.g., 考虑创建一个「归档」知识库，将不再维护的文档迁移过去]
+2. [具体建议 2：e.g., 考虑在目录里建一个「归档」分组，集中存放不再维护的文档]
 3. [具体建议 3：e.g., 有 X 篇文档超过 2 年未更新，建议集中处理]
 ```
 
@@ -170,7 +170,7 @@ If `yuque_get_doc` fails (404/403), note the document as inaccessible and skip.
 
 After presenting the report, offer:
 
-- "需要我帮你把建议归档的文档移到归档知识库吗？"
+- "需要我在目录里建一个「归档」分组，把建议归档的文档放进去吗？"（uses `yuque_get_toc` to find each document's node `uuid`, then `yuque_update_toc` to create the group and move the nodes; documents cannot be moved to another knowledge base through the API）
 - "需要我帮你逐篇查看需要更新的文档，给出具体的更新建议吗？"
 - "需要我定期（比如每月）帮你做一次知识库体检吗？"
 
