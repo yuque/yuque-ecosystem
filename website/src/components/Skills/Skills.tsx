@@ -1,65 +1,40 @@
 import styles from './Skills.module.css'
 
 const skills = [
-  // 📥 输入
-  {
-    icon: '📖',
-    title: '阅读笔记',
-    desc: '阅读文章后自动提取核心观点、金句、行动项，生成结构化阅读笔记。',
-    category: '📥 输入',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/reading-digest',
-  },
   {
     icon: '💡',
-    title: '碎片捕捉',
-    desc: '随时记录灵感和想法，定期自动归类整理，合并成结构化的主题笔记。',
-    category: '📥 输入',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/daily-capture',
-  },
-  // 🧠 加工
-  {
-    icon: '✨',
-    title: '笔记打磨',
-    desc: '把粗糙笔记打磨成高质量文档，补充结构、优化表达、改善排版。',
-    category: '🧠 加工',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/note-refine',
+    title: '小记收件箱',
+    desc: '随手记进语雀小记，定期把相关的几条合并成文档，合并过的小记自动归档。',
+    category: '📥 记录',
+    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/notes-inbox',
   },
   {
-    icon: '🕸️',
-    title: '知识关联',
-    desc: '分析知识库文档间的隐藏联系，建议交叉引用链接，构建知识网络。',
-    category: '🧠 加工',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/knowledge-connect',
+    icon: '📖',
+    title: '知识沉淀',
+    desc: '把对话、会议、文章整理成决策记录、会议纪要、阅读笔记等文档，并放进知识库目录的合适位置。',
+    category: '🧠 沉淀',
+    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/knowledge-capture',
   },
-  {
-    icon: '✍️',
-    title: '风格提取',
-    desc: '分析你的写作风格，生成风格画像，帮你保持一致的文风写新内容。',
-    category: '🧠 加工',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/style-extract',
-  },
-  // 📤 输出
   {
     icon: '🔍',
     title: '智能搜索',
-    desc: '自然语言搜索个人知识库，秒找到并总结关键内容。',
-    category: '📤 输出',
+    desc: '用自然语言问自己的知识库，或总结文档和知识库，每个结论都附上来源。',
+    category: '📤 查找',
     link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/smart-search',
   },
   {
-    icon: '📋',
-    title: '智能摘要',
-    desc: '对任意文档或知识库生成不同粒度的摘要：一句话、要点、详细。',
-    category: '📤 输出',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/smart-summary',
+    icon: '🕒',
+    title: '变更摘要',
+    desc: '基于版本历史和差异，总结一段时间内知识库实际改了什么，区分实质修改和小修改。',
+    category: '🔁 回顾',
+    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/changes-digest',
   },
-  // 🔄 维护
   {
-    icon: '🔎',
-    title: '过期检测',
-    desc: '扫描知识库发现过期文档，生成健康报告，建议更新或归档。',
+    icon: '🩺',
+    title: '知识库体检',
+    desc: '找出过期文档、未进目录的文档和该互相链接的文档，确认后帮你整理目录、补链接。',
     category: '🔄 维护',
-    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/stale-detector',
+    link: 'https://github.com/yuque/yuque-ecosystem/tree/main/skills/kb-health',
   },
 ]
 
@@ -81,7 +56,7 @@ function Skills() {
       <p className={styles.sectionDesc}>
         每个 Skill 都是一个精心编排的工作流，将多个工具组合成开箱即用的解决方案。
         <br />
-        覆盖知识管理全生命周期：输入 → 加工 → 输出 → 维护。
+        覆盖知识管理全生命周期：记录 → 沉淀 → 查找 → 回顾 → 维护。
       </p>
 
       <div className={styles.grid}>

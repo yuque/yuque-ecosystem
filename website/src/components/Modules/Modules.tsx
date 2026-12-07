@@ -11,7 +11,7 @@ const modules = [
     icon: '⚡',
     title: 'Skills',
     desc: '资产层。将多个工具编排成完整工作流，覆盖搜索、写作、归档等高频场景。标准 SKILL.md 格式，跨客户端通用。',
-    meta: '8 个场景化工作流 · 标准 SKILL.md',
+    meta: '5 个场景化工作流 · 标准 SKILL.md',
   },
   {
     icon: '📐',
