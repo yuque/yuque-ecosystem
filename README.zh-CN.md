@@ -4,7 +4,7 @@
 
 <h1>Yuque AI Ecosystem</h1>
 
-让 AI 助手连上你的[语雀](https://www.yuque.com/)知识库<br>MCP 负责读写 · YMD 写出语雀原生富文本 · Skills 覆盖日常场景。
+让 AI 助手连上你的[语雀](https://www.yuque.com/)知识库<br>MCP 负责读写 · Skills 覆盖日常场景 · YMD 写出语雀原生富文本。
 
 [![Website][website-image]][website-url] [![Deploy][deploy-image]][deploy-url] [![npm][npm-image]][npm-url]
 
@@ -19,8 +19,8 @@
 | 部分 | 作用 | 位置 |
 | :--- | :--- | :--- |
 | **MCP Server** | 21 个工具，让 AI 搜索、读取、创建和更新文档、知识库、小记与画板 | [yuque-mcp-server](https://github.com/yuque/yuque-mcp-server) · npm `yuque-mcp` |
-| **YMD** | 语雀为 AI 设计的富文本标记：Markdown 打底，用少量标签表达提示块、分栏、卡片等语雀组件 | [语法参考](https://yuque.github.io/yuque-ecosystem/ymd/) · [评测](https://github.com/yuque/yuque-syntax-harbor) |
 | **Skills** | 8 个工作流，把 MCP 工具编排成记录、整理、检索、维护知识的场景 | [`skills/`](./skills/) |
+| **YMD** | 语雀为 AI 设计的富文本标记：Markdown 打底，用少量标签表达提示块、分栏、卡片等语雀组件 | [语法参考](https://yuque.github.io/yuque-ecosystem/ymd/) · [评测](https://github.com/yuque/yuque-syntax-harbor) |
 | **官网** | 产品介绍页与在线 YMD 语法参考 | [`website/`](./website/) |
 
 ## 快速开始
