@@ -57,6 +57,11 @@
   margin-bottom: 16px;
 }
 
+.stats {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
 .linkCols {
   display: flex;
   gap: 64px;
