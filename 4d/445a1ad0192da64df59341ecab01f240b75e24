@@ -1,0 +1,20 @@
+skills/ymd-syntax/SKILL.md
+  h_f7403adfdbae37 15,37,40,44,47-48,51,73
+skills/ymd-syntax/references/ymd-syntax-reference.md
+  h_f7403adfdbae37 3,15,20,23-24,27,32,35,56,62,72,84-85,99-100,105-106,111,114,125,133,137,140,169,171-173,179-208,210-212,260,262,267,273
+website/src/pages/YmdSyntax/YmdSyntax.tsx
+  h_f7403adfdbae37 6,55,148,150
+website/src/pages/YmdSyntax/data.ts
+  h_f7403adfdbae37 2,5,63,83,96,98-110,116,122,153-157,165,170-174,176-179,229,284-285,290,299,301-302,347-350,379-382,395-396,398-403,466-469,540-550,552-554,615-616
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4d445a1ad0192da64df59341ecab01f240b75e24",
+  "prompts": {},
+  "humans": {
+    "h_f7403adfdbae37": {
+      "author": "季初 <jichu@U-4WQG022M-1941.local>"
+    }
+  }
+}
