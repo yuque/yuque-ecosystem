@@ -3,7 +3,7 @@ import Footer from '../../components/Footer/Footer'
 import CodeBlock from '../../components/CodeBlock/CodeBlock'
 import styles from './YmdSyntax.module.css'
 import {
-  SNAPSHOT,
+  SYNTAX_VERSION,
   SOURCE_URL,
   HARBOR_URL,
   principles,
@@ -52,7 +52,7 @@ function YmdSyntax() {
           </p>
           <div className={styles.meta}>
             <span className={styles.metaItem}>
-              语法快照 <code>{SNAPSHOT}</code>
+              语法版本 <code>{SYNTAX_VERSION}</code>
             </span>
             <a className={styles.metaLink} href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
               原始参考文档 →
@@ -145,9 +145,9 @@ function YmdSyntax() {
             <section className={styles.section} id="board-dsl">
               <h2 className={styles.sectionTitle}>画板文本语法</h2>
               <p className={styles.sectionIntro}>
-                画板的内容不写在文档正文里，而是通过{' '}
+                读取文档时画板默认输出为 <code>&lt;board-card src="board://resource-id"/&gt;</code> 引用，可通过{' '}
                 <a href={`${home}#tools`}>yuque_create_resource / yuque_update_resource</a>{' '}
-                用下面三种文本写法创建和更新，文档里只留下一个 <code>&lt;board-card/&gt;</code> 引用。
+                读写画板内容，也支持用 <code>&lt;board-card format="text" ...&gt;</code> 直接在正文中内嵌下列三种文本写法。
               </p>
               <div className={styles.entries}>
                 {boardDsl.map((e) => (

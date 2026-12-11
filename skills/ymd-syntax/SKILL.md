@@ -12,7 +12,7 @@ metadata:
 
 YMD (Yuque Markdown) is the format `yuque-mcp` uses to read and write Yuque docs: standard Markdown, plus a small, controlled set of HTML-like tags for things Markdown can't express. This skill tells you which tags exist, what attributes they accept, and how to edit a doc without breaking the ones already there.
 
-The full syntax lives in [references/ymd-syntax-reference.md](references/ymd-syntax-reference.md) (snapshot of `ymd-core@0.5.0`). Color palettes are in [references/colors.md](references/colors.md). Read the reference before using any tag not covered below.
+The full syntax lives in [references/ymd-syntax-reference.md](references/ymd-syntax-reference.md) (YMD 0.8.9). Color palettes are in [references/colors.md](references/colors.md). Read the reference before using any tag not covered below.
 
 ## When to Use
 
@@ -34,19 +34,21 @@ Not needed when the doc is plain prose, headings, lists, and simple tables — p
 
 | Need | YMD |
 |---|---|
-| Callout | `<callout kind="info">…</callout>` — `kind`: `info` `success` `warning` `danger` `tips` `color1`–`color5` |
+| Callout | `<callout kind="info">…</callout>` — `kind`: `info` `success` `warning` `danger` `tips` `color1`–`color5` (also accepts `> [!NOTE]` / `:::note`) |
 | Collapsible | `<details><summary>Title</summary>…</details>` |
 | Columns | `<columns><column>…</column><column>…</column></columns>` — 2, 3, or 4 columns, no widths |
-| Rich table | `<table><colgroup><col width="187" /></colgroup><tr><td backgroundColor="#f5f5f5" colspan="2">…</td></tr></table>` |
+| Rich table | `<table rowHead="true" fullWidth="true"><colgroup><col width="187" /></colgroup><tr height="95"><td backgroundColor="#f5f5f5" colspan="2">…</td></tr></table>` |
 | Label | `<label-card label="新增" colorIndex="2"/>` — `colorIndex` 0–5, see colors.md |
 | Calendar | `<calendar-card currentDate="2026-11" colorIndex="0"><calendar-event start="2026-11-10" end="2026-11-10" title="评审"/></calendar-card>` |
 | Date | `<date-card date="2026-12-08"/>` (inline) |
-| Math | `<math-card code="\sum_{i=0}^n i^2"/>` (inline) |
+| Math | `<math-card code="\sum_{i=0}^n i^2"/>` (inline; `$...$` and `$$...$$` also accepted on write) |
 | External link card | `<link-card src="https://…" title="…"/>` (block) / `<link-title-card src="…" title="…"/>` (inline) |
 | Check-in | `<check-in-card title="阅读后请点击打卡" buttonText="我已读"/>` (own block) |
+| Image size | `<img src="…" width="320" height="180" />` (`width` / `height` in integer px; omit for natural ratio) |
+| Font size | `<span fontSize="24">…</span>` (`12`, `13`, `14`, `15`, `16`, `19`, `22`, `24`, `29`, `32`, `40`, `48`; `<font style="font-size:24px">` in HTML) |
 | Text color | `<span textColor="#ff0000">…</span>`; gradient: `textColor="#1677ff, #ff77ff"` |
 | Background / underline | `<span backgroundColor="…">`, `<span underline="true">`, `<sup>`, `<sub>` |
-| Alignment / indent | `<p style="text-align:center;text-indent:2em">`, same `style` on `<h1>`–`<h6>`; `<li style="text-align:…">` |
+| Alignment / numbering | `<h2 numbering="decimal" style="text-align:center">` (`decimal`/`chinese`/`alpha-roman`); `<p style="text-align:center;text-indent:2em">`; `<li style="text-align:…">` |
 | Diagram | fenced ```` ```mermaid ````, `plantuml`, `flowchart`, or `graphviz` |
 
 ## Nesting Limits
@@ -68,7 +70,7 @@ These mark content YMD can't represent. Keep them exactly as read; never create,
 <locked-text-card/>
 ```
 
-`<board-card>` and `<data-table-card>` only reference an existing board or data table. Their contents aren't in the tag, and editing the tag doesn't edit them.
+`<data-table-card>` only references an existing data table — its contents aren't in the tag, and editing the tag doesn't edit it. `<board-card src="board://resource-id"/>` references an existing board on read; single-file writes also accept paired `<board-card src="board://..." format="text" language="...">...</board-card>` or `format="json" version="1"` (see reference).
 
 ## Editing an Existing Doc
 
