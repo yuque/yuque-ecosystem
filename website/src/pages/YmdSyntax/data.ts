@@ -1,8 +1,8 @@
 // YMD 语法参考的数据源。
-// 内容以 yuque/yuque-syntax-harbor 的 ymd-syntax-reference.md（ymd-core@0.5.0 快照）为准，
+// 内容以 YMD 0.8.9 公开语法规范与 yuque/yuque-syntax-harbor 的 ymd-syntax-reference.md 为准，
 // 示例取自该仓库 tasks/ymd 下的公开参考答案。更新语法时只改这个文件。
 
-export const SNAPSHOT = 'ymd-core@0.5.0'
+export const SYNTAX_VERSION = 'YMD 0.8.9'
 export const SOURCE_URL =
   'https://github.com/yuque/yuque-syntax-harbor/blob/main/agents/pi-syntax/skills/ymd-syntax/references/ymd-syntax-reference.md'
 export const HARBOR_URL = 'https://github.com/yuque/yuque-syntax-harbor'
@@ -60,7 +60,7 @@ export const basics: Row[] = [
     syntax: '普通段落',
     note: '空段落用额外空白行表示；其他位置可用显式 <p></p>。',
   },
-  { name: '标题', syntax: '# Heading', note: 'h1 到 h6。需要锚点或对齐时见「块级属性」。' },
+  { name: '标题', syntax: '# Heading', note: 'h1 到 h6。需要自动编号、对齐或锚点时见「块级属性」。' },
   {
     name: '引用',
     syntax: '> quote',
@@ -80,7 +80,7 @@ export const basics: Row[] = [
   {
     name: '图片',
     syntax: '![alt](src "title")',
-    note: 'alt 与可选的 title 相互独立。需要指定宽度时使用 <img>。',
+    note: 'alt 与可选的 title 相互独立。需要指定宽度或高度时使用 <img>。',
   },
   {
     name: '代码块',
@@ -93,20 +93,33 @@ export const groups: Group[] = [
   {
     id: 'text-style',
     title: '文本样式',
-    intro: '作用于局部文字。加粗、斜体、删除线用 Markdown；下划线、颜色、上下标用受控 HTML。',
+    intro: '作用于局部文字。加粗、斜体、删除线用 Markdown；下划线、字号、颜色、上下标用受控 HTML。',
     entries: [
+      {
+        id: 'font-size',
+        name: 'fontSize',
+        title: '字号',
+        placement: '行内',
+        purpose: '设置局部文字的像素字号。',
+        example: '<span fontSize="24">重点结论</span>',
+        notes: [
+          '仅允许 12、13、14、15、16、19、22、24、29、32、40、48（单位 px，属性不写单位）。',
+          '表格单元格等 HTML 内容区输出 <font style="font-size:24px">重点结论</font>。',
+          '省略表示沿用默认字号，显式 15px 会保留；其他数值、小数或非 px 单位会被拒绝。',
+        ],
+      },
       {
         id: 'span',
         name: '<span>',
         title: '下划线、文字颜色、背景色',
         placement: '行内',
-        purpose: '给一段文字加下划线、文字颜色或背景色，三个属性可以同时使用。',
+        purpose: '给一段文字加下划线、文字颜色或背景色，也可与 fontSize 组合使用。',
         example:
           '文档将在<span underline="true" textColor="#1677ff" backgroundColor="#fff566">今天 18:00</span>恢复编辑。',
         notes: [
           '属性名是 underline、textColor、backgroundColor，不是 CSS。',
           '输入也接受 <font style="color:#ff0000">词语</font>，转换后规范化为 <span textColor="#ff0000">。',
-          '<font> 只接受 style 属性，且只允许 color 和 background-color；不支持 <font color="…"> 或任意 CSS。',
+          '<font> 只接受 style 属性，且只允许 color、background-color 和上述枚举 font-size；不支持 <font color="…"> 或任意 CSS。',
         ],
       },
       {
@@ -137,7 +150,11 @@ export const groups: Group[] = [
         placement: '行内',
         purpose: '在表格单元格等 HTML 内容区内表达加粗、斜体、删除线和下划线。',
         example: '<td><strong>负责人</strong>：<em>待定</em></td>',
-        notes: ['HTML 内容区里的星号、反引号是字面量，不会再被解释为 Markdown。'],
+        notes: [
+          'HTML 内容区里的星号、反引号是字面量，不会再被解释为 Markdown。',
+          '写入时，不带属性的 <b>、<i>、<s> / <strike>、<ins> 会兼容归一化为 <strong>、<em>、<del>、<u>。',
+          '非代码区已闭合的 HTML 注释 <!-- ... --> 会在写入时安全剥离；未闭合的 <!-- 会被拒绝。',
+        ],
       },
     ],
   },
@@ -145,17 +162,21 @@ export const groups: Group[] = [
     id: 'block-attrs',
     title: '块级属性',
     intro:
-      '标题、段落和列表项可以带锚点、对齐和缩进。统一使用下面的受控 HTML 写法；花括号属性尾缀一律按正文处理。',
+      '标题、段落和列表项可以带自动编号、锚点、对齐和缩进。全文读取默认省略普通标题的锚点 id；带样式、自动编号或位于 HTML 内容区的标题会输出 HTML。',
     entries: [
       {
         id: 'heading-attrs',
         name: '<h1> – <h6>',
-        title: '标题锚点与对齐',
-        purpose: '给标题加锚点 id，或设置对齐与首行缩进。',
-        example: '<h2 id="sec-1" style="text-align:center">背景</h2>',
+        title: '标题自动编号、锚点与对齐',
+        purpose: '给标题开启自动编号、加锚点 id，或设置对齐与首行缩进。',
+        example: `<h2 id="sec-1" style="text-align:center">背景</h2>
+
+<h2 numbering="decimal">项目目标</h2>`,
         notes: [
-          'style 里只允许 text-align 和 text-indent。',
-          'text-align 取值：left、center、right、justify。',
+          'numbering 支持 decimal（1. / 1.1.）、chinese（一、 / (一)）和 alpha-roman（1. / a. / i.）；写入也接受 numbering="true" / "false"。',
+          '开启 numbering 时正文不要重复手写编号；自动编号只在文档根层级渲染，未声明 numbering 的标题序号按字面文本保留。',
+          'style 里只允许 text-align（left、center、right、justify）和 text-indent。',
+          '写入锚点 id 也兼容历史 ATX 尾缀 # 标题 {id="sec-1"}；其他花括号属性尾缀按正文处理。',
         ],
       },
       {
@@ -205,6 +226,7 @@ export const groups: Group[] = [
 </callout>`,
         notes: [
           'kind 取值：info、success、warning、danger、tips、color1 到 color5。',
+          '写入另兼容 GitHub 提示语法（> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION]）与 :::note / :::info / :::color1–:::color5。',
           '可以放在引用块里；提示块内部不能再放引用块或提示块。',
           '提示块内部不能放块级卡片（水平线、代码块、文本图等）。',
         ],
@@ -259,13 +281,13 @@ export const groups: Group[] = [
         name: '<table>',
         title: '表格',
         placement: '仅文档最外层',
-        purpose: '表达带列宽、合并单元格或单元格背景色的表格。简单表格可以直接写管道表格。',
-        example: `<table>
+        purpose: '表达带列宽、标题行列、全宽自适应、行高、合并单元格或单元格背景色的表格。简单表格可以直接写管道表格。',
+        example: `<table rowHead="true" fullWidth="true">
 <colgroup>
 <col width="187" />
 <col width="187" />
 </colgroup>
-<tr>
+<tr height="48">
 <td colspan="2" backgroundColor="#f5f5f5">合并单元格</td>
 </tr>
 <tr>
@@ -274,9 +296,10 @@ export const groups: Group[] = [
 </tr>
 </table>`,
         notes: [
+          'rowHead="true" / colHead="true" 启用首行 / 首列标题（默认配色）；fitWidth="true" 按列宽比例自适应容器；fullWidth="true" 开启全宽展示；tr height="48" 保存显式行高（px 正整数）。开关省略或 false 表示关闭。',
           '<colgroup> 可选，用于表达列宽。',
-          '单元格背景色用 td 的 backgroundColor 属性，不使用 bgcolor 或 style="background-color:…"。',
-          'backgroundColor 可以和 colspan、rowspan 合用。',
+          '单元格背景色用 td 的 backgroundColor 属性，不使用 bgcolor 或 style="background-color:…"；可与 colspan、rowspan 合用。',
+          '兼容裸文本单元格的 **粗体** 写法（如 <td>**标题**</td> 会归一化为 <td><p><strong>标题</strong></p></td>）；以 <p> 等显式标签开头时保留字面星号。',
           'td 内可以放块级内容，但不能再放表格、分栏、折叠块。',
         ],
       },
@@ -321,7 +344,10 @@ export const groups: Group[] = [
         placement: '行内',
         purpose: '在文字中嵌入一个公式。',
         example: String.raw`公式<math-card code="\sum_{i=0}^n i^2"/>嵌入在句子中。`,
-        notes: ['code 是 LaTeX 源码。'],
+        notes: [
+          'code 是单行 LaTeX 源码（不能含未转义的 % 行尾注释或空公式）。',
+          '写入也兼容标准 Markdown 行内公式 $...$ 与块级公式 $$...$$（块级会归一化为居中段落）。',
+        ],
       },
       {
         id: 'link-title-card',
@@ -350,7 +376,10 @@ export const groups: Group[] = [
         purpose: '在文字中引用一个附件。',
         example:
           '详见<attachment-title-card src="https://example.com/report.pdf" name="report.pdf" size="3564106" ext="pdf"/>。',
-        notes: ['size 的单位是字节。', '卡片与内嵌形态见 <attachment-card/>。'],
+        notes: [
+          'src 支持 HTTPS 地址或文档相对路径（如 ./assets/a.pdf、../assets/a.pdf）；size 单位是字节。',
+          '卡片与内嵌形态见 <attachment-card/>。',
+        ],
       },
     ],
   },
@@ -363,11 +392,15 @@ export const groups: Group[] = [
       {
         id: 'img',
         name: '<img />',
-        title: '带宽度的图片',
-        purpose: '需要指定显示宽度，或在 HTML 内容区内插入图片时使用。',
+        title: '指定宽高的图片',
+        purpose: '需要指定显示宽度或高度，或在 HTML 内容区内插入图片时使用。',
         example:
-          '<img src="https://example.com/login.png" alt="登录页" title="新版登录页" width="320" />',
-        notes: ['只保留 src、alt、可选的 title 和可选的 width。', '不需要宽度时直接用 Markdown 图片语法。'],
+          '<img src="https://example.com/login.png" alt="登录页" title="新版登录页" width="320" height="180" />',
+        notes: [
+          '只保留 src、alt、可选的 title 以及可选的 width / height（正整数 px，小数截断）。',
+          'width 与 height 可各自独立省略，省略 height 时沿用自然比例。',
+          '不需要指定宽高时直接用 Markdown 图片语法。',
+        ],
       },
       {
         id: 'image-gallery-card',
@@ -430,7 +463,10 @@ export const groups: Group[] = [
         purpose: '以卡片或内嵌预览形态展示一个附件。',
         example:
           '<attachment-card src="https://example.com/report.pdf" name="report.pdf" size="3564106" ext="pdf" mode="card"/>',
-        notes: ['mode 取值：card、embed。', 'size 的单位是字节。'],
+        notes: [
+          'mode 取值：card、embed；size 的单位是字节。',
+          'src 支持 HTTPS 地址或文档相对路径（如 ./assets/a.pdf、assets/a.pdf、../assets/a.pdf），相对路径禁止协议、前导 /、反斜杠、查询/片段及目录引用，文件访问由宿主负责。',
+        ],
       },
       {
         id: 'video-card',
@@ -501,13 +537,21 @@ export const groups: Group[] = [
       {
         id: 'board-card',
         name: '<board-card/>',
-        title: '画板引用',
-        purpose: '引用一个已有的画板。',
-        example: '<board-card src="board://resource-id"/>',
+        title: '画板引用与单文件保存',
+        purpose: '引用已有画板，或在标签内直接保存文本 DSL / 完整 JSON 内容。',
+        example: `<board-card src="board://resource-id"/>
+
+<board-card src="board://plan" format="text" language="mindmap">
+\`\`\`mindmap
+- 产品规划
+    - 用户研究
+    - 路线图
+\`\`\`
+</board-card>`,
         notes: [
-          'src 必须是 board://<resource-id> 形式。',
-          '标签不包含画板图元；修改标签不能编辑画板，也不能创建新画板。',
-          '画板内容通过专门的入口读写，文本写法见「画板文本语法」。',
+          'src 必须是 board://<resource-id> 形式；默认读取文档输出自闭合纯引用标签，改写时原样保留即可维持原画板。',
+          '也可在成对标签内嵌 format="text"（flowchart / mindmap / architecturediagram）或 format="json" version="1"（顶层含 card 与 value）直接创建或保存画板。',
+          '通过 MCP 单独读写已有画板的文本写法见「画板文本语法」。',
         ],
       },
       {
@@ -568,8 +612,8 @@ export const boardDsl: Entry[] = [
     name: 'architecturediagram',
     title: '架构图',
     purpose: '用三层列表表达层、分组和节点。',
-    example: '- 应用层\n    - 用户域\n        - 登录服务',
-    notes: ['三层列表依次是层、分组、节点。'],
+    example: '+ 应用层\n    - 用户域\n        * 登录服务',
+    notes: ['三层列表依次是层（+ ）、分组（4 空格加 - ）和节点（8 空格加 * ）。'],
   },
 ]
 
